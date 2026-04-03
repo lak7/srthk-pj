@@ -1,0 +1,72 @@
+{
+  "project": {
+    "name": "Human Eye Disease Prediction System",
+    "version": "1.0.0",
+    "description": "B.Tech Machine Learning project for eye disease classification using Deep Learning",
+    "author": "Your Name",
+    "institution": "Your University"
+  },
+  
+  "model": {
+    "architecture": "MobileNetV2 with Dense layers",
+    "input_shape": [224, 224, 3],
+    "output_classes": 5,
+    "transfer_learning": true,
+    "base_model": "MobileNetV2",
+    "pretrained": true,
+    "weights_source": "imagenet"
+  },
+  
+  "training": {
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss_function": "categorical_crossentropy",
+    "metrics": ["accuracy", "precision", "recall"],
+    "validation_split": 0.2,
+    "early_stopping": true,
+    "patience": 3
+  },
+  
+  "data_augmentation": {
+    "enabled": true,
+    "horizontal_flip": true,
+    "rotation_range": 0.1,
+    "zoom_range": 0.1
+  },
+  
+  "diseases": {
+    "0": "Normal",
+    "1": "Diabetic Retinopathy",
+    "2": "Cataracts",
+    "3": "Glaucoma",
+    "4": "Age-related Macular Degeneration"
+  },
+  
+  "paths": {
+    "model_save_path": "models/eye_disease_model.h5",
+    "data_path": "data/",
+    "output_path": "outputs/"
+  },
+  
+  "image_processing": {
+    "image_size": 224,
+    "normalization": "rescaling_127.5",
+    "color_space": "RGB",
+    "supported_formats": ["jpg", "jpeg", "png", "bmp"]
+  },
+  
+  "web_app": {
+    "framework": "streamlit",
+    "port": 8501,
+    "debug": false,
+    "max_upload_size": 200
+  },
+  
+  "performance": {
+    "target_accuracy": 0.95,
+    "target_precision": 0.93,
+    "target_recall": 0.92
+  }
+}
